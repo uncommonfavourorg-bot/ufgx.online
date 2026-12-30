@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061510">
+  <meta name="description" content="UFGX — Ultimate Frontier Gaming Xperience. A new era of skill-based gaming is coming soon.">
+
+  <title>UFGX — Coming Soon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #061510;
+      --green: #10b981;
+      --lime: #b7f34a;
+      --white: #f5fbf7;
+      --muted: #a1b5aa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 78% 22%, rgba(16,185,129,.15), transparent 35%),
+        radial-gradient(ellipse at 12% 85%, rgba(183,243,74,.07), transparent 32%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 100vh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HEADER */
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font: 700 27px "Space Grotesk", sans-serif;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      background: linear-gradient(135deg, #d5ff83, #8fe52e, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #c6d7ce;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba(183,243,74,.22);
+      border-radius: 30px;
+      padding: 11px 15px;
+      background: rgba(8,127,91,.10);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--lime);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--lime);
+    }
+
+    /* MAIN */
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 54px;
+      padding: 50px 0 75px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--lime);
+    }
+
+    h1 {
+      font: 700 clamp(55px, 7.5vw, 92px)/.98 "Space Grotesk", sans-serif;
+      letter-spacing: -5px;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    h1 .accent {
+      color: var(--lime);
+    }
+
+    .subtitle {
+      color: #b5c8be;
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.8;
+      max-width: 490px;
+      margin: 27px 0 0;
+    }
+
+    .bottom-line {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #d7e5dd;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 6px rgba(183,243,74,.09),
+                  0 0 18px var(--lime);
+    }
+
+    /* VISUAL */
+
+    .visual {
+      min-height: 420px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      width: min(390px, 100%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(16,185,129,.22);
+      position: absolute;
+      transform: rotate(-22deg);
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(183,243,74,.12);
+      border-radius: 50%;
+      inset: 26px;
+      transform: rotate(45deg) scaleX(.72);
+    }
+
+    .orbit::after {
+      inset: 58px;
+      transform: rotate(-35deg) scaleX(.78);
+    }
+
+    .orbital-dot {
+      position: absolute;
+      top: 14%;
+      right: 13%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 24px var(--lime);
+    }
+
+    .emblem {
+      width: 230px;
+      height: 230px;
+      display: grid;
+      place-items: center;
+      border-radius: 42px;
+      transform: rotate(-8deg);
+      background: linear-gradient(145deg, #10402e, #071b16 75%);
+      border: 1px solid rgba(183,243,74,.32);
+      box-shadow:
+        0 28px 90px rgba(0,0,0,.42),
+        inset 0 1px rgba(255,255,255,.08),
+        0 0 70px rgba(16,185,129,.12);
+      position: relative;
+    }
+
+    .emblem::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 32px;
+      border: 1px solid rgba(16,185,129,.2);
+    }
+
+    .emblem span {
+      font: 700 66px "Space Grotesk", sans-serif;
+      letter-spacing: -5px;
+      transform: rotate(8deg);
+      color: var(--white);
+    }
+
+    .emblem span b {
+      color: var(--lime);
+    }
+
+    .side-label {
+      position: absolute;
+      right: -4px;
+      bottom: 54px;
+      color: #91a99c;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.09);
+      padding: 23px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: #789086;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    footer strong {
+      color: #c4d5cc;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+
+      .wrap {
+        width: min(100% - 38px, 560px);
+      }
+
+      header {
+        padding: 25px 0;
+      }
+
+      .brand-name {
+        font-size: 24px;
+      }
+
+      .status {
+        font-size: 8px;
+        letter-spacing: .8px;
+        padding: 9px 10px;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 65px 0 45px;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+        font-size: clamp(54px, 13vw, 76px);
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .visual {
+        min-height: 290px;
+        grid-row: 2;
+      }
+
+      .orbit {
+        width: 270px;
+      }
+
+      .emblem {
+        width: 165px;
+        height: 165px;
+        border-radius: 32px;
+      }
+
+      .emblem span {
+        font-size: 48px;
+      }
+
+      .side-label {
+        right: 8px;
+        bottom: 20px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .status {
+        max-width: 145px;
+        text-align: center;
+      }
+
+      .brand-name {
+        font-size: 21px;
+      }
+    }
+
+    /* ANIMATIONS */
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .orbit {
+        animation: drift 22s linear infinite;
+      }
+
+      .orbital-dot {
+        animation: glow 2.5s ease-in-out infinite alternate;
+      }
+
+      .emblem {
+        animation: float 5s ease-in-out infinite;
+      }
+
+      @keyframes drift {
+        to {
+          transform: rotate(338deg);
+        }
+      }
+
+      @keyframes glow {
+        to {
+          box-shadow: 0 0 32px 5px rgba(183,243,74,.55);
+        }
+      }
+
+      @keyframes float {
+        0%, 100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: 0 -8px;
+        }
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <header>
+
+      <a class="brand" href="#" aria-label="UFGX home">
+        <div class="brand-name">UFG<span>X</span></div>
+      </a>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        A new experience is loading
+      </div>
+
+    </header>
+
+    <main>
+
+      <section>
+
+        <div class="eyebrow">
+          The next level starts here
+        </div>
+
+        <h1>
+          PLAY<br>
+          BEYOND<br>
+          <span class="accent">LIMITS.</span>
+        </h1>
+
+        <p class="subtitle">
+          Ultimate Frontier Gaming Xperience is on its way.
+          Get ready for skill-based games, daily challenges
+          and competitive leaderboards.
+        </p>
+
+        <div class="bottom-line">
+          <span class="pulse"></span>
+          Something exciting is coming soon.
+        </div>
+
+      </section>
+
+      <div class="visual" aria-hidden="true">
+
+        <div class="orbit">
+          <span class="orbital-dot"></span>
+        </div>
+
+        <div class="emblem">
+          <span>UF<b>GX</b></span>
+        </div>
+
+        <div class="side-label">
+          Ultimate Frontier Gaming Xperience
+        </div>
+
+      </div>
+
+    </main>
+
+    <footer>
+
+      <strong>
+        UFGX — Ultimate Frontier Gaming Xperience
+      </strong>
+
+      <span>
+        BUILT FOR PLAYERS. DRIVEN BY SKILL.
+      </span>
+
+      <span>
+        © <span id="year"></span> UFGX
+      </span>
+
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
